@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pytutor-service
+spec:
+  selector:
+    app: pytutor
+  ports:
+    - protocol: TCP
+      port: 8003        # The port inside the cluster
+      targetPort: 8003  # The port your app is listening on
+      nodePort: 30003   # Exposes it externally on this fixed port
+  type: NodePort        # Allows access via Raspberry Pi's IP

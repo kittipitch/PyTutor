@@ -1,0 +1,15 @@
+# HANDOFF — self-hosted Python Tutor (k3s)
+
+State 2026-11-25 (agent survey, read-only; no live pod list — cluster config needs the owner's sudo):
+- Runs as a k3s Deployment `pytutor-deployment` (2 replicas, image `pytutor:latest`, `imagePullPolicy: Never`)
+  behind Service `pytutor-service`, NodePort **30003** -> 8003. Manifests: `deployment.yaml`, `service.yaml`.
+- Image: `Dockerfile` (python:3.10-alpine + bottle + `v5-unity/`). Built on the server with docker, saved and
+  imported into k3s containerd (`k3s ctr images import`), then `kubectl rollout restart` (owner, sudo).
+- The working tree differs from git (many local edits under `v5-unity/`): the LOCAL tree is what gets synced and
+  deployed, via a local-only sync script that is gitignored because it holds the host address.
+- Legacy `build_docker*.sh` (plain docker containers on 8003/8004) appear retired: no docker containers run on
+  the server now.
+- EXAMS USE THIS: never restart/redeploy it during an exam window; anything new goes in its own namespace and
+  NodePort. Full runbook: see RUNBOOK.md.
+- Next: Haskelite (204115 stepper) to be deployed ALONGSIDE in its own namespace (plan in the private
+  haskelite repo, deploy/k3s/).

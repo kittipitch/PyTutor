@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pytutor-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pytutor
+  template:
+    metadata:
+      labels:
+        app: pytutor
+    spec:
+      containers:
+      - name: pytutor
+        image: pytutor:latest  # Make sure this image is loaded in K3s
+        ports:
+        - containerPort: 8003
+        imagePullPolicy: Never  # Important! Ensures K3s does not pull from a registry

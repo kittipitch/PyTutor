@@ -11,5 +11,7 @@ State 2026-11-25 (agent survey, read-only; no live pod list — cluster config n
   the server now.
 - EXAMS USE THIS: never restart/redeploy it during an exam window; anything new goes in its own namespace and
   NodePort. Full runbook: see RUNBOOK.md.
-- Next: Haskelite (204115 stepper) to be deployed ALONGSIDE in its own namespace (plan in the private
-  haskelite repo, deploy/k3s/).
+- LIVE state 2026-11-25: 4 replicas (the committed deployment.yaml says 2: live differs). Host OS patched + rebooted
+  the same day; Python Tutor verified unchanged before/after.
+- Haskelite (204115 stepper) now runs ALONGSIDE in its own namespace `haskelite`, NodePort 30004 (deployed from the
+  private haskelite repo; it never touches the pytutor objects).

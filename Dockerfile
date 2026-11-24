@@ -1,4 +1,4 @@
-from python:3.8
+from python:3.10-alpine
 
 run pip3 install bottle -i https://mirrors.aliyun.com/pypi/simple/
 

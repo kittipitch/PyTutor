@@ -128,7 +128,7 @@ for e in ('_*', '__*', '__*__', '*_$'):
 '''
 
 
-TRY_ANACONDA_STR = '\n\nYou can also try "Python 3.6 with Anaconda (experimental)",\nwhich is slower but lets you import many more modules.\n'
+TRY_ANACONDA_STR = '\n\nYou can also try "Python 3.10 with Anaconda (experimental)",\nwhich is slower but lets you import many more modules.\n'
 
 
 # simple sandboxing scheme:

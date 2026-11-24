@@ -42,7 +42,7 @@ export var footerHtml = `
 <p style="margin-top: 25px;">
 <a href="http://pythontutor.com/">Python Tutor</a> (<a href="https://github.com/pgbovine/OnlinePythonTutor">code on GitHub</a>) supports:
 
-Python <a href="https://docs.python.org/3.6/">3.6</a> and <a
+Python <a href="https://docs.python.org/3.10/">3.10</a> and <a
 href="https://docs.python.org/2.7/">2.7</a> with limited imports
 (__future__, abc, array, bisect, calendar,
 cmath, collections, copy, datetime, decimal,

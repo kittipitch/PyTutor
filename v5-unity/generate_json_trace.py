@@ -16,7 +16,7 @@ def json_finalizer(input_code, output_trace):
   # screw up some old tests ... however, there is STILL non-determinism
   # in Python 3.3 tests, ugh!
   #
-  # TODO: for Python 3.6, think about reinstating sort_keys=True as a
+  # TODO: for Python 3.10, think about reinstating sort_keys=True as a
   # command-line option for tests only? maybe don't activate it for reals
   # since that might falsely give users the impression that object/dict keys
   # are always sorted

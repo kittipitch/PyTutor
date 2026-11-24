@@ -5,8 +5,10 @@ State 2026-11-25 (agent survey, read-only; no live pod list — cluster config n
   behind Service `pytutor-service`, NodePort **30003** -> 8003. Manifests: `deployment.yaml`, `service.yaml`.
 - Image: `Dockerfile` (python:3.10-alpine + bottle + `v5-unity/`). Built on the server with docker, saved and
   imported into k3s containerd (`k3s ctr images import`), then `kubectl rollout restart` (owner, sudo).
-- The working tree differs from git (many local edits under `v5-unity/`): the LOCAL tree is what gets synced and
-  deployed, via a local-only sync script that is gitignored because it holds the host address.
+- Since commit 17451c4 (2026-11-25) git matches the deployed tree: the long-uncommitted local edits (Python 3.6 ->
+  3.10 labels, Python 2.7/Anaconda/Ruby menu options commented out, bundled non-Python example files removed,
+  rebuilt bundles, Dockerfile base python:3.10-alpine) were committed then (swept in by an agent's `commit -a`;
+  owner reviewed: nothing sensitive, keep). The local-only sync script (holds the host address) stays gitignored.
 - Legacy `build_docker*.sh` (plain docker containers on 8003/8004) appear retired: no docker containers run on
   the server now.
 - EXAMS USE THIS: never restart/redeploy it during an exam window; anything new goes in its own namespace and

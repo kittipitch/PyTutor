@@ -56,6 +56,7 @@ Still open from that day: committed `deployment.yaml` says 2 replicas but live i
 Related sessions: `04c422aa` and `39b6799f` (2026-11-24 22:48Z / 22:50Z) are autoharness reflector subagent runs derived
 from `5c0feed5` (skill extraction), not separate work. Haskelite follow-up deploys live in the `haskelite` project dir
 (`5843e027`, `48e0d610`, `c5020101`, `e3186d0c`, 2026-11-26/27).
+Latest Haskelite redeploy: 2026-12-09, image `haskelite:2066b3e` (Claude Code session in this project dir; runbook in the haskelite repo `deploy/k3s/README.md`).
 
 ## How to search agy logs again
 

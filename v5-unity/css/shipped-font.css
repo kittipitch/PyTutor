@@ -1,0 +1,11 @@
+/* Lab/exam machines have no internet and installed fonts vary (a student's Ubuntu drew
+   "Andale mono" text in a proportional font). Redefine that family name with IBM Plex Mono
+   (OFL, LICENSE-ibm-plex.txt), so no built bundle needs to change. */
+@font-face {
+  font-family: "Andale mono";
+  src: url(IBMPlexMono.woff2) format("woff2");
+  font-display: block;
+  ascent-override: 90.8%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}

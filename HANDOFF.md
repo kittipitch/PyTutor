@@ -17,3 +17,12 @@ State 2026-11-25 (agent survey, read-only; no live pod list — cluster config n
   the same day; Python Tutor verified unchanged before/after.
 - Haskelite (204115 stepper) now runs ALONGSIDE in its own namespace `haskelite`, NodePort 30004 (deployed from the
   private haskelite repo; it never touches the pytutor objects).
+
+## 2026-12-26: shipped mono font (live on :30003)
+- `v5-unity/css/shipped-font.css` redefines the "Andale mono" family with IBM Plex Mono; every page that loads a
+  bundle links it. No bundle rebuild.
+- Built on the server as an overlay (`FROM pytutor:latest`, `COPY v5-unity`), imported into k3s, `rollout restart`.
+  4/4 pods, font verified loaded in `visualize.html`. Server copy of the source tree (`~/PyTutor`) NOT synced;
+  run `rsync_changes.sh` before any full rebuild there, or the change is lost.
+- Rollback: on the server, tag `pytutor:pre-font` back to `pytutor:latest` in k3s containerd
+  (`k3s ctr images tag --force`) and in docker, then `kubectl rollout restart deployment/pytutor-deployment`.
